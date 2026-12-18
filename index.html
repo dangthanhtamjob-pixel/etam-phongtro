@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etam phòng trọ</title>
+<meta name="claude:search" content="Landing page cá nhân của một người tư vấn phòng trọ và căn hộ mini cho sinh viên, người đi làm tại TP.HCM. Nền tím phẳng, chữ vàng cực lớn kiểu poster riso, thẻ màu confetti và linh vật hoạt hình ngôi nhà. Có nút nhắn Zalo, bảng loại phòng, form để lại thông tin và mục giới thiệu shop sneaker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--stage:#8584bd;--hivis:#f4ed36;--butter:#f9cc73;--lilac:#61609a;--pink:#f8c1ba;--matcha:#b5c995;--magenta:#ac4f98;--red:#c94245;--bone:#f9f5f2;--ink:#1a1a1a;--black:#000;
+--disp:'Be Vietnam Pro',system-ui,sans-serif;--ui:'Be Vietnam Pro',Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--stage);color:var(--bone);font:16px/1.7 var(--ui);overflow-x:clip;font-feature-settings:"calt" 0}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{padding-inline:clamp(16px,4vw,48px)}
+h1,h2,h3{font-family:var(--disp);font-weight:900;letter-spacing:.02em;word-spacing:.08em;margin:0;text-transform:uppercase}
+.mono{font:13px/1.45 var(--mono);letter-spacing:.05em}
+.tag{display:inline-block;font:13px/1.3 var(--mono);letter-spacing:.05em;border:1px solid currentColor;border-radius:100px;padding:6px 10px}
+/* nav */
+nav{display:flex;justify-content:center;padding:17px 0;border-bottom:1px solid var(--stage)}
+.mark{font:900 26px/1.2 var(--disp);color:var(--hivis);letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill,.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:100px;font:700 16px/1 var(--ui);letter-spacing:.05em;text-decoration:none;cursor:pointer}
+.pill{background:var(--bone);color:var(--black);border:0}
+.ghost{background:none;color:var(--hivis);border:3px solid var(--hivis)}
+.pill:focus-visible,.ghost:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hivis);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 65px);display:grid;align-content:center;padding-block:40px 56px}
+.hero h1{font-size:clamp(46px,10vw,150px);line-height:1.3;color:var(--hivis);position:relative;z-index:1}
+.hero h1 span{display:block;color:var(--butter)}
+.hero .lead{max-width:38ch;font:700 clamp(18px,2.2vw,24px)/1.55 var(--ui);margin:28px 0 24px;position:relative;z-index:1}
+.mascot{position:absolute;right:clamp(-20px,2vw,40px);bottom:30px;width:clamp(170px,34vw,460px);z-index:2}
+@media(max-width:700px){.hero{min-height:auto;padding-top:48px}.mascot{position:relative;right:auto;bottom:auto;margin:-10px 0 0 auto;width:62vw}}
+/* sections */
+section{padding-block:clamp(56px,9vw,110px)}
+.big{font-size:clamp(40px,7.5vw,104px);line-height:1.3;color:var(--hivis)}
+.big.b{color:var(--butter)}
+.card{border-radius:6px;padding:17px}
+.grid{display:grid;gap:40px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:40px}
+/* about */
+.about{display:grid;gap:40px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+.textcard{background:var(--bone);color:var(--ink);border:1px solid var(--ink)}
+.textcard p{margin:0 0 16px;font-size:17px;line-height:1.75;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.stats div{background:var(--lilac);color:var(--bone);border-radius:6px;padding:14px 12px}
+.stats b{display:block;font:900 clamp(28px,4vw,44px)/1.2 var(--disp);color:var(--hivis)}
+.stats span{font:13px/1.45 var(--mono);display:block;margin-top:6px}
+/* why */
+.why .card h3{font-size:clamp(22px,2.6vw,30px);line-height:1.35;color:var(--ink);margin-bottom:12px}
+.why .card p{margin:0;color:var(--ink);font-size:16px;line-height:1.65}
+.c-matcha{background:var(--matcha)}.c-pink{background:var(--pink)}.c-yellow{background:var(--hivis)}.c-bone{background:var(--bone)}
+.c-magenta{background:var(--magenta)}.c-red{background:var(--red)}
+.num{font:12px/1 var(--mono);color:var(--ink);opacity:.75;display:block;margin-bottom:28px}
+/* rooms */
+.rooms{display:grid;gap:12px;margin-top:40px}
+.room{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) auto;gap:12px;align-items:center;background:var(--lilac);border-radius:6px;padding:17px}
+.room h3{font-size:clamp(20px,2.8vw,32px);line-height:1.35;color:var(--bone)}
+.room .who{font:14px/1.5 var(--mono)}
+.room .price{font:900 clamp(24px,3.2vw,38px)/1.25 var(--disp);color:var(--hivis);text-align:right}
+.room .price small{display:block;font:12px/1.2 var(--mono);color:var(--bone)}
+@media(max-width:600px){.room{grid-template-columns:minmax(0,1fr) auto}.room .who{grid-column:1/-1;order:3}}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.areas .tag{color:var(--butter);font-size:14px;padding:8px 14px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:8px}
+.gallery figure{flex:0 0 min(78vw,320px);scroll-snap-align:start;margin:0;aspect-ratio:4/5;border-radius:6px;border:3px solid var(--black);display:grid;place-items:center;position:relative;overflow:hidden}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:var(--bone);color:var(--black);font:12px/1 var(--mono);padding:6px 10px;border-radius:100px}
+.gallery svg{width:60%}
+.gnav{display:flex;gap:10px;margin-top:16px}
+.gnav button{width:48px;height:48px;border-radius:100px;border:3px solid var(--hivis);background:none;color:var(--hivis);font:700 20px/1 var(--ui);cursor:pointer}
+/* form */
+.formwrap{display:grid;gap:40px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+@media(max-width:860px){.formwrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--bone);color:var(--ink);border-radius:6px;padding:clamp(17px,3vw,32px);display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form .full{grid-column:1/-1}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:8px;font:600 13px/1.4 var(--mono);letter-spacing:.03em}
+input,select,textarea{font:16px/1.3 var(--ui);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:11px 12px;min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+form .pill{background:var(--ink);color:var(--bone);border:0;width:100%}
+.ok{grid-column:1/-1;font:700 15px/1.4 var(--ui);background:var(--matcha);border-radius:6px;padding:12px;display:none}
+/* sneaker */
+.sneaker{background:var(--magenta);border-radius:6px;padding:clamp(20px,4vw,48px);display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+@media(max-width:760px){.sneaker{grid-template-columns:minmax(0,1fr)}}
+.sneaker h2{font-size:clamp(36px,6vw,80px);line-height:1.3;color:var(--hivis)}
+.sneaker p{font-size:17px;line-height:1.7;max-width:44ch}
+/* socials */
+.socials{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:40px}
+.social{display:block;text-decoration:none;border-radius:6px;padding:17px;color:var(--black);min-height:150px;position:relative}
+.social b{font:900 clamp(26px,3.2vw,40px)/1.3 var(--disp);text-transform:uppercase;display:block;margin-top:40px}
+.social .mono{color:var(--black)}
+/* footer */
+footer{background:#375027;color:var(--bone);padding:40px clamp(16px,4vw,48px)}
+footer .row{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:end}
+footer .mark{font-size:clamp(40px,7vw,90px)}
+footer p{font:14px/1.9 var(--mono);margin:0}
+.note{font:13px/1.5 var(--mono);opacity:.85;margin-top:14px}
+/* floating zalo */
+.float{position:fixed;right:16px;bottom:16px;z-index:9;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 22px;border-radius:100px;background:var(--hivis);color:var(--black);border:3px solid var(--black);font:700 16px/1 var(--ui);letter-spacing:.05em;text-decoration:none}
+@media(prefers-reduced-motion:no-preference){.mascot{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}}
+</style>
+</head>
+<body>
+<nav><a class="mark" href="#top">Etam phòng trọ</a></nav>
+
+<header class="hero wrap" id="top">
+  <h1>Tìm trọ<span>ưng ý</span>khỏi lướt<span>tin ảo</span></h1>
+  <p class="lead">Mình tư vấn phòng trọ, căn hộ mini cho sinh viên và người đi làm ở TP.HCM. Gửi khu vực và ngân sách, mình lọc phòng thật, giá thật cho bạn trong ngày.</p>
+  <div class="btns">
+    <a class="pill" href="https://zalo.me/0935935730" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
+    <a class="ghost" href="#tu-van">Để lại thông tin</a>
+  </div>
+  <svg class="mascot" viewBox="0 0 300 330" aria-label="Linh vật ngôi nhà vẫy tay" role="img">
+    <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M232 112 268 72" fill="none"/><circle cx="272" cy="66" r="14" fill="#f9f5f2"/>
+      <path d="M40 150 150 50 260 150Z" fill="#c94245"/>
+      <rect x="60" y="140" width="180" height="150" rx="6" fill="#f9f5f2"/>
+      <rect x="196" y="62" width="26" height="50" fill="#f9f5f2"/>
+      <circle cx="115" cy="190" r="16" fill="#fff"/><circle cx="185" cy="190" r="16" fill="#fff"/>
+      <circle cx="119" cy="193" r="7" fill="#000"/><circle cx="189" cy="193" r="7" fill="#000"/>
+      <path d="M128 222q22 22 44 0" fill="none"/>
+      <rect x="128" y="240" width="44" height="50" rx="4" fill="#f4ed36"/>
+      <path d="M82 150 150 90 218 150" fill="none" stroke-width="4"/>
+      <path d="M100 290v28M200 290v28" fill="none"/><path d="M86 318h28M186 318h28" fill="none"/>
+      <rect x="76" y="232" width="34" height="34" rx="4" fill="#f4ed36"/><path d="M93 232v34M76 249h34" fill="none" stroke-width="4"/>
+    </g>
+    <circle cx="98" cy="212" r="8" fill="#f8c1ba"/><circle cx="202" cy="212" r="8" fill="#f8c1ba"/>
+  </svg>
+</header>
+
+<main>
+<section class="wrap" id="ve-minh">
+  <div class="about">
+    <h2 class="big">Chào bạn,<br>mình là<br><span style="color:var(--butter)">Etam</span></h2>
+    <div class="card textcard">
+      <p>Mình làm tư vấn phòng trọ ở TP.HCM đã 3 năm, chuyên 4 khu Bình Thạnh, Gò Vấp, Thủ Đức và Phú Nhuận. Mình từng là sinh viên đi thuê trọ nên hiểu cảm giác đi xem chục phòng mà không ưng phòng nào.</p>
+      <p>Việc của mình là đi xem trước, chụp ảnh thật và chỉ gửi bạn những phòng đúng nhu cầu.</p>
+      <div class="stats">
+        <div><b>300+</b><span>khách đã có phòng</span></div>
+        <div><b>120</b><span>phòng đang trống</span></div>
+        <div><b>5K</b><span>thành viên group Zalo</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Số liệu và tên ở trang này là nội dung mẫu, sẽ thay bằng thông tin thật của bạn.</p>
+</section>
+
+<section class="wrap why">
+  <h2 class="big b">Vì sao chọn mình</h2>
+  <div class="grid" id="why"></div>
+</section>
+
+<section class="wrap" id="phong">
+  <h2 class="big">Có phòng<br>cho bạn</h2>
+  <div class="rooms" id="rooms"></div>
+  <div class="areas" id="areas"></div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Ảnh phòng nổi bật"></div>
+  <div class="gnav"><button type="button" id="prev" aria-label="Ảnh trước">←</button><button type="button" id="next" aria-label="Ảnh sau">→</button>
+    <a class="ghost" href="https://zalo.me/0935935730" target="_blank" rel="noopener">Hỏi phòng trống hôm nay qua Zalo</a></div>
+</section>
+
+<section class="wrap" id="tu-van">
+  <div class="formwrap">
+    <div>
+      <h2 class="big">Chưa kịp<br>nhắn?</h2>
+      <p class="lead" style="font:700 20px/1.55 var(--ui);max-width:30ch;margin-top:24px">Để lại thông tin, mình gọi lại trong ngày với 3 đến 5 phòng hợp nhất.</p>
+    </div>
+    <form id="f" novalidate>
+      <label>Họ tên<input id="ten" name="ten" autocomplete="name"></label>
+      <label>Số điện thoại / Zalo *<input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>Bạn là<select id="la" name="la"><option>Sinh viên</option><option>Người đi làm</option><option>Khác</option></select></label>
+      <label>Khu vực muốn ở<select id="khuvuc" name="khuvuc"><option>Bình Thạnh</option><option>Gò Vấp</option><option>Thủ Đức</option><option>Phú Nhuận</option><option>Chưa chắc, cần tư vấn</option></select></label>
+      <label>Ngân sách mỗi tháng<select id="ngansach" name="ngansach"><option>Dưới 4 triệu</option><option>Từ 4 đến 6 triệu</option><option>Trên 6 triệu</option></select></label>
+      <label>Loại phòng<select id="loai" name="loai"><option>Phòng trọ, phòng có gác</option><option>Phòng ban công, studio mini</option><option>Căn hộ dịch vụ, 1 phòng ngủ</option></select></label>
+      <label class="full">Ngày dự kiến dọn vào<input id="ngay" name="ngay" type="date"></label>
+      <label class="full">Ghi chú thêm<textarea id="ghichu" name="ghichu" placeholder="Nuôi thú cưng, ở mấy người, cần chỗ để xe..."></textarea></label>
+      <button class="pill full" type="submit">Gửi cho Etam</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sneaker">
+    <div>
+      <span class="tag" style="color:var(--bone)">Góc sneaker</span>
+      <h2 style="margin-top:18px">Ngoài trọ,<br>mình mê giày</h2>
+      <p>Mình còn bán sneaker chính hãng. Ghé shop để xem mẫu mới nhất.</p>
+      <a class="ghost" href="https://dangthanhtamjob-pixel.github.io/etam-sneaker/" target="_blank" rel="noopener">Vào shop sneaker</a>
+    </div>
+    <svg viewBox="0 0 320 170" role="img" aria-label="Hình chiếc giày sneaker">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M20 120c0-30 10-60 30-70l40 10 30 30c40 10 90 10 150 20 25 5 35 15 35 30v10H20Z" fill="#f9f5f2"/>
+        <path d="M20 135h285v15c0 8-6 12-14 12H34c-8 0-14-4-14-12Z" fill="#f4ed36"/>
+        <path d="M60 60c20 20 40 40 70 50" fill="none"/><path d="M95 80l14-10M110 92l14-10M125 102l14-10" fill="none"/>
+        <path d="M170 112c30-2 70 4 100 14" fill="none" stroke="#c94245"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="wrap" id="lien-he">
+  <h2 class="big b">Theo dõi<br>và liên hệ</h2>
+  <div class="socials" id="socials"></div>
+</section>
+</main>
+
+<footer>
+  <div class="row">
+    <a class="mark" href="#top">Etam</a>
+    <div>
+      <p>Điện thoại / Zalo: <a href="tel:0935935730">0935 935 730</a></p>
+      <p>Email: hello@example.com</p>
+      <p>© 2026 Etam · Tư vấn phòng trọ TP.HCM</p>
+    </div>
+  </div>
+</footer>
+
+<a class="float" href="https://zalo.me/0935935730" target="_blank" rel="noopener">Zalo</a>
+
+<script>
+{
+const why=[['Ảnh thật, giá thật','Mọi phòng đều do mình đi xem và chụp tận nơi.','c-matcha'],['Tư vấn miễn phí','Bạn không mất phí khi nhờ mình tìm phòng.','c-pink'],['Trả lời nhanh','Nhắn Zalo là mình phản hồi trong khoảng 30 phút.','c-yellow'],['Dẫn xem tận nơi','Hẹn giờ là mình dẫn đi xem, cả tối và cuối tuần.','c-bone']];
+document.getElementById('why').innerHTML=why.map((w,i)=>`<div class="card ${w[2]}"><span class="num">0${i+1}</span><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+const rooms=[['Phòng trọ, phòng có gác','Sinh viên, người mới đi làm, ở ghép','Dưới 4tr'],['Phòng ban công, studio mini','Người đi làm, ở một mình','4 đến 6tr'],['Căn hộ dịch vụ, 1 phòng ngủ','Cặp đôi, người đi làm cần rộng rãi','Trên 6tr']];
+document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="room"><h3>${r[0]}</h3><span class="who">Hợp với: ${r[1]}</span><div class="price">${r[2]}<small>mỗi tháng</small></div></div>`).join('');
+document.getElementById('areas').innerHTML=['Bình Thạnh','Gò Vấp','Thủ Đức','Phú Nhuận'].map(a=>`<span class="tag">${a}</span>`).join('');
+const cols=['var(--matcha)','var(--pink)','var(--butter)','var(--red)','var(--bone)','var(--magenta)'];
+const bed='<svg viewBox="0 0 120 80"><g stroke="#000" stroke-width="4" fill="#f9f5f2" stroke-linejoin="round"><rect x="10" y="30" width="100" height="30" rx="4"/><rect x="10" y="14" width="22" height="46" rx="4"/><rect x="38" y="22" width="28" height="12" rx="4" fill="#f4ed36"/><path d="M14 60v12M106 60v12" fill="none"/></g></svg>';
+document.getElementById('gallery').innerHTML=['Studio Bình Thạnh','Gác lửng Gò Vấp','Căn hộ mini Phú Nhuận','Phòng ban công Thủ Đức','Căn hộ 1PN Bình Thạnh','Phòng mới Gò Vấp'].map((t,i)=>`<figure style="background:${cols[i]}">${bed}<figcaption>${t} · ảnh sẽ thay</figcaption></figure>`).join('');
+const g=document.getElementById('gallery'),step=()=>g.firstElementChild.getBoundingClientRect().width+16;
+document.getElementById('prev').addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('next').addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')g.scrollBy({left:step()});if(e.key==='ArrowLeft')g.scrollBy({left:-step()})});
+const soc=[['TikTok tìm phòng','@thanhtamtimphong · review phòng','var(--hivis)','https://www.tiktok.com/@thanhtamtimphong'],['Zalo','0935 935 730 · nhắn tư vấn','var(--matcha)','https://zalo.me/0935935730'],['Facebook','Thanh Tâm · trang cá nhân','var(--pink)','https://www.facebook.com/thanh.tam.517909'],['TikTok cá nhân','@etamthanhthat · đời thường','var(--bone)','https://www.tiktok.com/@etamthanhthat'],['TikTok review','@thanhtamrevieww · đồ hay nên mua','var(--butter)','https://www.tiktok.com/@thanhtamrevieww']];
+document.getElementById('socials').innerHTML=soc.map(s=>`<a class="social" style="background:${s[2]}" href="${s[3]}" target="_blank" rel="noopener"><span class="mono">${s[1]}</span><b>${s[0]} →</b></a>`).join('');
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const s=document.getElementById('sdt');ok.style.display='block';
+ if(!s.value.trim()){ok.style.background='var(--pink)';ok.textContent='Bạn nhập số điện thoại hoặc Zalo giúp mình nhé.';s.focus();return}
+ ok.style.background='var(--matcha)';ok.textContent='Cảm ơn bạn! Mình sẽ gọi lại trong ngày. (Bản xem trước: form sẽ nối với Google Form ở bước sau.)';f.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
