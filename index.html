@@ -144,16 +144,15 @@ footer p{font:14px/1.9 var(--mono);margin:0}
     <h2 class="big">Chào bạn,<br>mình là<br><span style="color:var(--red)">Etam</span></h2>
     <div class="card textcard">
       <img id="avatar" data-src="images/chan-dung" alt="Ảnh Thành Tâm">
-      <p>Mình làm tư vấn phòng trọ ở TP.HCM đã 3 năm, chuyên 4 khu Bình Thạnh, Gò Vấp, Thủ Đức và Phú Nhuận. Mình từng là sinh viên đi thuê trọ nên hiểu cảm giác đi xem chục phòng mà không ưng phòng nào.</p>
+      <p>Mình là Thành Tâm, tư vấn phòng trọ ở TP.HCM, chuyên 4 khu Bình Thạnh, Gò Vấp, Thủ Đức và Phú Nhuận. Mình từng là sinh viên đi thuê trọ nên hiểu cảm giác đi xem chục phòng mà không ưng phòng nào.</p>
       <p>Việc của mình là đi xem trước, chụp ảnh thật và chỉ gửi bạn những phòng đúng nhu cầu.</p>
       <div class="stats">
-        <div><b>300+</b><span>khách đã có phòng</span></div>
-        <div><b>120</b><span>phòng đang trống</span></div>
-        <div><b>5K</b><span>thành viên group Zalo</span></div>
+        <div><b>4</b><span>quận: Bình Thạnh, Gò Vấp, Thủ Đức, Phú Nhuận</span></div>
+        <div><b>3</b><span>mức giá: dưới 4tr, 4 đến 6tr, trên 6tr</span></div>
+        <div><b>0đ</b><span>phí tư vấn tìm phòng</span></div>
       </div>
     </div>
   </div>
-  <p class="note">Số liệu và tên ở trang này là nội dung mẫu, sẽ thay bằng thông tin thật của bạn.</p>
 </section>
 
 <section class="wrap" id="lien-he">
@@ -178,7 +177,7 @@ footer p{font:14px/1.9 var(--mono);margin:0}
   <div class="formwrap">
     <div>
       <h2 class="big">Chưa kịp<br>nhắn?</h2>
-      <p class="lead" style="font:700 20px/1.55 var(--ui);max-width:30ch;margin-top:24px">Để lại thông tin, mình gọi lại trong ngày với 3 đến 5 phòng hợp nhất.</p>
+      <p class="lead" style="font:700 20px/1.55 var(--ui);max-width:30ch;margin-top:24px">Điền nhu cầu rồi bấm gửi. Thông tin được chép sẵn, bạn chỉ cần dán vào khung chat Zalo của mình.</p>
     </div>
     <form id="f" novalidate>
       <label>Họ tên<input id="ten" name="ten" autocomplete="name"></label>
@@ -189,7 +188,7 @@ footer p{font:14px/1.9 var(--mono);margin:0}
       <label>Loại phòng<select id="loai" name="loai"><option>Phòng trọ, phòng có gác</option><option>Phòng ban công, studio mini</option><option>Căn hộ dịch vụ, 1 phòng ngủ</option></select></label>
       <label class="full">Ngày dự kiến dọn vào<input id="ngay" name="ngay" type="date"></label>
       <label class="full">Ghi chú thêm<textarea id="ghichu" name="ghichu" placeholder="Nuôi thú cưng, ở mấy người, cần chỗ để xe..."></textarea></label>
-      <button class="pill full" type="submit">Gửi cho Etam</button>
+      <button class="pill full" type="submit">Chép thông tin và mở Zalo</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
@@ -221,7 +220,6 @@ footer p{font:14px/1.9 var(--mono);margin:0}
     <a class="mark" href="#top">Etam</a>
     <div>
       <p>Điện thoại / Zalo: <a href="tel:0935935730">0935 935 730</a></p>
-      <p>Email: hello@example.com</p>
       <p>© 2026 Etam · Tư vấn phòng trọ TP.HCM</p>
     </div>
   </div>
@@ -231,7 +229,7 @@ footer p{font:14px/1.9 var(--mono);margin:0}
 
 <script>
 {
-const why=[['Ảnh thật, giá thật','Mọi phòng đều do mình đi xem và chụp tận nơi.','c-matcha'],['Tư vấn miễn phí','Bạn không mất phí khi nhờ mình tìm phòng.','c-pink'],['Trả lời nhanh','Nhắn Zalo là mình phản hồi trong khoảng 30 phút.','c-yellow'],['Dẫn xem tận nơi','Hẹn giờ là mình dẫn đi xem, cả tối và cuối tuần.','c-bone']];
+const why=[['Ảnh thật, giá thật','Mọi phòng đều do mình đi xem và chụp tận nơi.','c-matcha'],['Tư vấn miễn phí','Bạn không mất phí khi nhờ mình tìm phòng.','c-pink'],['Trả lời nhanh','Nhắn Zalo là mình phản hồi sớm nhất có thể, kể cả cuối tuần.','c-yellow'],['Dẫn xem tận nơi','Hẹn giờ là mình dẫn đi xem, cả tối và cuối tuần.','c-bone']];
 document.getElementById('why').innerHTML=why.map((w,i)=>`<div class="card ${w[2]}"><span class="num">0${i+1}</span><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
 const rooms=[['Phòng trọ, phòng có gác','Sinh viên, người mới đi làm, ở ghép','Dưới 4tr'],['Phòng ban công, studio mini','Người đi làm, ở một mình','4 đến 6tr'],['Căn hộ dịch vụ, 1 phòng ngủ','Cặp đôi, người đi làm cần rộng rãi','Trên 6tr']];
 document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="room"><h3>${r[0]}</h3><span class="who">Hợp với: ${r[1]}</span><div class="price">${r[2]}<small>mỗi tháng</small></div></div>`).join('');
@@ -254,7 +252,10 @@ document.getElementById('socials').innerHTML=soc.map(s=>`<a class="social" style
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{e.preventDefault();const s=document.getElementById('sdt');ok.style.display='block';
  if(!s.value.trim()){ok.style.background='var(--pink)';ok.textContent='Bạn nhập số điện thoại hoặc Zalo giúp mình nhé.';s.focus();return}
- ok.style.background='var(--matcha)';ok.textContent='Cảm ơn bạn! Mình sẽ gọi lại trong ngày. (Bản xem trước: form sẽ nối với Google Form ở bước sau.)';f.reset()});
+ const g=i=>document.getElementById(i).value.trim();
+ const msg=['Chào Thành Tâm, mình cần tìm phòng:','Tên: '+(g('ten')||'-'),'SĐT/Zalo: '+g('sdt'),'Mình là: '+g('la'),'Khu vực: '+g('khuvuc'),'Ngân sách: '+g('ngansach'),'Loại phòng: '+g('loai'),'Ngày dọn vào: '+(g('ngay')||'-'),'Ghi chú: '+(g('ghichu')||'-')].join('\n');
+ const go=copied=>{ok.style.background='var(--matcha)';ok.textContent=copied?'Đã chép thông tin! Zalo đang mở, bạn dán (giữ ô chat > Dán) và bấm gửi nhé.':'Zalo đang mở. Bạn nhắn giúp mình khu vực, ngân sách và số điện thoại nhé.';window.open('https://zalo.me/0935935730','_blank','noopener')||(location.href='https://zalo.me/0935935730')};
+ (navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>go(true),()=>go(false)):Promise.resolve(go(false)))});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
