@@ -75,7 +75,7 @@ section{padding-block:clamp(56px,9vw,110px)}
 .gallery figure{flex:0 0 min(85vw,440px);scroll-snap-align:start;margin:0;aspect-ratio:4/3;border-radius:6px;border:3px solid var(--black);display:grid;place-items:center;position:relative;overflow:hidden}
 .gallery figcaption{position:absolute;left:10px;bottom:10px;background:var(--bone);color:var(--black);font:12px/1 var(--mono);padding:6px 10px;border-radius:100px}
 .gallery svg{width:60%}
-.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.gallery img.on{display:block}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.gallery img.on{opacity:1}
 #avatar{display:none;width:160px;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:6px;border:3px solid var(--ink);margin-bottom:16px}#avatar.on{display:block}
 .gnav{display:flex;gap:10px;margin-top:16px}
 .gnav button{width:48px;height:48px;border-radius:100px;border:3px solid var(--ink);background:none;color:var(--ink);font:700 20px/1 var(--ui);cursor:pointer}
@@ -239,7 +239,7 @@ const cols=['var(--matcha)','var(--pink)','var(--butter)','var(--red)','var(--bo
 const bed='<svg viewBox="0 0 120 80"><g stroke="#000" stroke-width="4" fill="#f9f5f2" stroke-linejoin="round"><rect x="10" y="30" width="100" height="30" rx="4"/><rect x="10" y="14" width="22" height="46" rx="4"/><rect x="38" y="22" width="28" height="12" rx="4" fill="#f4ed36"/><path d="M14 60v12M106 60v12" fill="none"/></g></svg>';
 // Ảnh phòng: tải lên thư mục images/ với tên phong-1.jpg ... phong-6.jpg. Sửa chú thích ở danh sách dưới.
 const caps=['Studio cao cấp','Phòng ban công','Studio có sofa','Phòng gác lửng','Studio có bếp riêng','Duplex gác lửng'];
-document.getElementById('gallery').innerHTML=caps.map((t,i)=>`<figure style="background:${cols[i]}">${bed}<img data-src="images/phong-${i+1}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+document.getElementById('gallery').innerHTML=caps.map((t,i)=>`<figure style="background:${cols[i]}">${bed}<img data-src="images/phong-${i+1}" alt="${t}" decoding="async"><figcaption>${t}</figcaption></figure>`).join('');
 const exts=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
 const tryImg=(img,ok,fail,k=0)=>{if(k>=exts.length)return fail();img.addEventListener('error',()=>tryImg(img,ok,fail,k+1),{once:true});img.addEventListener('load',ok,{once:true});img.src=img.dataset.src+'.'+exts[k]};
 document.querySelectorAll('.gallery img').forEach(img=>tryImg(img,()=>{img.classList.add('on');img.parentNode.querySelector('svg').remove()},()=>img.remove()));
