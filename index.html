@@ -32,11 +32,11 @@ nav{display:flex;justify-content:center;padding:17px 0;border-bottom:1px solid v
 .pill:focus-visible,.ghost:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 /* hero */
 .hero{position:relative;min-height:calc(100svh - 65px);display:grid;align-content:center;padding-block:40px 56px}
-.hero h1{font-size:clamp(46px,10vw,150px);line-height:1.3;color:var(--ink);position:relative;z-index:1}
+.hero h1{max-width:calc(100% - clamp(0px,30vw,420px));font-size:clamp(44px,8vw,124px);line-height:1.3;color:var(--ink);position:relative;z-index:1}
 .hero h1 span{display:block;color:var(--red)}
 .hero .lead{max-width:38ch;font:700 clamp(18px,2.2vw,24px)/1.55 var(--ui);margin:28px 0 24px;position:relative;z-index:1}
 .mascot{position:absolute;right:clamp(-20px,2vw,40px);bottom:30px;width:clamp(170px,34vw,460px);z-index:2}
-@media(max-width:700px){.hero{min-height:auto;padding-top:48px}.mascot{position:relative;right:auto;bottom:auto;margin:-10px 0 0 auto;width:62vw}}
+@media(max-width:700px){.hero h1{max-width:none}.hero{min-height:auto;padding-top:48px}.mascot{position:relative;right:auto;bottom:auto;margin:-10px 0 0 auto;width:62vw}}
 /* sections */
 section{padding-block:clamp(56px,9vw,110px)}
 .big{font-size:clamp(40px,7.5vw,104px);line-height:1.3;color:var(--ink)}
@@ -74,6 +74,8 @@ section{padding-block:clamp(56px,9vw,110px)}
 .gallery figure{flex:0 0 min(78vw,320px);scroll-snap-align:start;margin:0;aspect-ratio:4/5;border-radius:6px;border:3px solid var(--black);display:grid;place-items:center;position:relative;overflow:hidden}
 .gallery figcaption{position:absolute;left:10px;bottom:10px;background:var(--bone);color:var(--black);font:12px/1 var(--mono);padding:6px 10px;border-radius:100px}
 .gallery svg{width:60%}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.gallery img.on{display:block}
+#avatar{display:none;width:140px;aspect-ratio:1;object-fit:cover;border-radius:6px;border:3px solid var(--ink);margin-bottom:16px}#avatar.on{display:block}
 .gnav{display:flex;gap:10px;margin-top:16px}
 .gnav button{width:48px;height:48px;border-radius:100px;border:3px solid var(--ink);background:none;color:var(--ink);font:700 20px/1 var(--ui);cursor:pointer}
 /* form */
@@ -95,7 +97,7 @@ form .pill{background:var(--ink);color:var(--bone);border:0;width:100%}
 /* socials */
 .socials{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:40px}
 .social{display:block;border:2px solid var(--ink);text-decoration:none;border-radius:6px;padding:17px;color:var(--black);min-height:150px;position:relative}
-.social b{font:900 clamp(26px,3.2vw,40px)/1.3 var(--disp);text-transform:uppercase;display:block;margin-top:40px}
+.social b{font:900 clamp(22px,2.3vw,32px)/1.3 var(--disp);text-transform:uppercase;display:block;margin-top:40px}
 .social .mono{color:var(--black)}
 /* footer */
 footer{background:#375027;color:var(--bone);padding:40px clamp(16px,4vw,48px)}
@@ -141,6 +143,7 @@ footer p{font:14px/1.9 var(--mono);margin:0}
   <div class="about">
     <h2 class="big">Chào bạn,<br>mình là<br><span style="color:var(--red)">Etam</span></h2>
     <div class="card textcard">
+      <img id="avatar" data-src="images/chan-dung" alt="Ảnh Thành Tâm">
       <p>Mình làm tư vấn phòng trọ ở TP.HCM đã 3 năm, chuyên 4 khu Bình Thạnh, Gò Vấp, Thủ Đức và Phú Nhuận. Mình từng là sinh viên đi thuê trọ nên hiểu cảm giác đi xem chục phòng mà không ưng phòng nào.</p>
       <p>Việc của mình là đi xem trước, chụp ảnh thật và chỉ gửi bạn những phòng đúng nhu cầu.</p>
       <div class="stats">
@@ -235,7 +238,13 @@ document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="room"><h3>$
 document.getElementById('areas').innerHTML=['Bình Thạnh','Gò Vấp','Thủ Đức','Phú Nhuận'].map(a=>`<span class="tag">${a}</span>`).join('');
 const cols=['var(--matcha)','var(--pink)','var(--butter)','var(--red)','var(--bone)','var(--magenta)'];
 const bed='<svg viewBox="0 0 120 80"><g stroke="#000" stroke-width="4" fill="#f9f5f2" stroke-linejoin="round"><rect x="10" y="30" width="100" height="30" rx="4"/><rect x="10" y="14" width="22" height="46" rx="4"/><rect x="38" y="22" width="28" height="12" rx="4" fill="#f4ed36"/><path d="M14 60v12M106 60v12" fill="none"/></g></svg>';
-document.getElementById('gallery').innerHTML=['Studio Bình Thạnh','Gác lửng Gò Vấp','Căn hộ mini Phú Nhuận','Phòng ban công Thủ Đức','Căn hộ 1PN Bình Thạnh','Phòng mới Gò Vấp'].map((t,i)=>`<figure style="background:${cols[i]}">${bed}<figcaption>${t} · ảnh sẽ thay</figcaption></figure>`).join('');
+// Ảnh phòng: tải lên thư mục images/ với tên phong-1.jpg ... phong-6.jpg. Sửa chú thích ở danh sách dưới.
+const caps=['Studio Bình Thạnh','Gác lửng Gò Vấp','Căn hộ mini Phú Nhuận','Phòng ban công Thủ Đức','Căn hộ 1PN Bình Thạnh','Phòng mới Gò Vấp'];
+document.getElementById('gallery').innerHTML=caps.map((t,i)=>`<figure style="background:${cols[i]}">${bed}<img data-src="images/phong-${i+1}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+const exts=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+const tryImg=(img,ok,fail,k=0)=>{if(k>=exts.length)return fail();img.addEventListener('error',()=>tryImg(img,ok,fail,k+1),{once:true});img.addEventListener('load',ok,{once:true});img.src=img.dataset.src+'.'+exts[k]};
+document.querySelectorAll('.gallery img').forEach(img=>tryImg(img,()=>{img.classList.add('on');img.parentNode.querySelector('svg').remove()},()=>img.remove()));
+const av=document.getElementById('avatar');tryImg(av,()=>av.classList.add('on'),()=>av.remove());
 const g=document.getElementById('gallery'),step=()=>g.firstElementChild.getBoundingClientRect().width+16;
 document.getElementById('prev').addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));
 document.getElementById('next').addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
